@@ -4,17 +4,7 @@
 
 GrowthDesk AI is an AI-powered Marketing Operations Platform built for organic creative strategy, video scripting, creator collaboration, workspace-isolated brand RAG, and Human-in-the-Loop AI execution.
 
----
-
-## Core Modules
-
-- **Overview Dashboard (`/dashboard`):** Workspace KPIs, campaign performance trends, production queue visibility, and demo/live data origin separation.
-- **Knowledge Hub (`/knowledge`):** Brand guideline ingestion (`.pdf`, `.docx`, `.txt`), S3 pre-signed storage, text extraction, Pinecone vector indexing, and semantic search.
-- **AI Content Studio (`/content`):** Brand-grounded generation of creative angles, hooks, 15s/30s/60s video scripts, storyboards, captions, and creator briefs via Groq.
-- **Content Pipeline (`/pipeline`):** Editorial review (`draft` → `in_review` → `approved` / `archived`), full revision audit trail, creator deliverable handoffs, and team production tasks.
-- **Campaigns & Creators (`/campaigns`, `/creators`):** Multi-channel campaign tracking, deliverable deadlines, creator directories, and assignment tracking.
-- **AI Marketing Assistant (`/assistant`):** Multi-turn RAG Q&A with structured citations, allowlisted marketing tool calling, and Human-in-the-Loop confirmation for database writes.
-- **Analytics & Settings (`/analytics`, `/settings`):** SQL-aggregated campaign/content/creator analytics and live service diagnostics.
+**Stack:** `Next.js 15` · `TypeScript` · `Tailwind CSS` · `Recharts` · `FastAPI` · `Python` · `PostgreSQL` · `LangChain` · `Groq` · `Pinecone` · `Hugging Face` · `AWS S3` · `Docker`
 
 ---
 
@@ -29,16 +19,28 @@ GrowthDesk AI is an AI-powered Marketing Operations Platform built for organic c
 
 ### Backend (`/backend`)
 - **API Framework:** Python 3.11+, FastAPI, Uvicorn
-- **Database & Migrations:** PostgreSQL 16, SQLAlchemy 2.0 (`asyncpg`), Alembic
+- **Database & Migrations:** PostgreSQL 16 (Docker Compose), SQLAlchemy 2.0 (`asyncpg`), Alembic
 - **Validation & Security:** Pydantic v2, `pydantic-settings`, `bcrypt`, PyJWT (`HS256`), per-IP registration rate limiting
 - **Document Parsing:** PyMuPDF (`.pdf`), `python-docx` (`.docx`), UTF-8 text (`.txt`)
 
-### AI, Search & Cloud Storage
+### AI, Vector Search & Cloud Storage
 - **LLM Inference:** Groq API (`groq` Python SDK)
 - **Embeddings:** Hugging Face `sentence-transformers/all-MiniLM-L6-v2` (`384` dimensions)
 - **Text Chunking:** LangChain `langchain-text-splitters` (`RecursiveCharacterTextSplitter`)
 - **Vector Database:** Pinecone (`384` dims, `cosine` similarity, per-workspace namespaces `ws_{workspace_id}`)
 - **Object Storage:** Amazon S3 (`boto3` SigV4 private pre-signed URLs + `HeadObject` verification)
+
+---
+
+## Core Modules
+
+- **Overview Dashboard (`/dashboard`):** Workspace KPIs, campaign performance trends, production queue visibility, and demo/live data origin separation.
+- **Knowledge Hub (`/knowledge`):** Brand guideline ingestion (`.pdf`, `.docx`, `.txt`), S3 pre-signed storage, text extraction, Pinecone vector indexing, and semantic search.
+- **AI Content Studio (`/content`):** Brand-grounded generation of creative angles, hooks, 15s/30s/60s video scripts, storyboards, captions, and creator briefs via Groq.
+- **Content Pipeline (`/pipeline`):** Editorial review (`draft` → `in_review` → `approved` / `archived`), full revision audit trail, creator deliverable handoffs, and team production tasks.
+- **Campaigns & Creators (`/campaigns`, `/creators`):** Multi-channel campaign tracking, deliverable deadlines, creator directories, and assignment tracking.
+- **AI Marketing Assistant (`/assistant`):** Multi-turn RAG Q&A with structured citations, allowlisted marketing tool calling, and Human-in-the-Loop confirmation for database writes.
+- **Analytics & Settings (`/analytics`, `/settings`):** SQL-aggregated campaign/content/creator analytics and live service diagnostics.
 
 ---
 
